@@ -1,30 +1,62 @@
-
 import numpy as np
+import time
 
-def cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
-    dot_product = np.dot(a, b)
 
-    magnitude_a = np.linalg.norm(a)
-    magnitude_b = np.linalg.norm(b)
+def cosine_similarity_loop(a, b):
+    if len(a) != len(b):
+        raise ValueError("Vectors must have equal dimensions")
 
-    denominator = magnitude_a * magnitude_b
+    dot_product = 0.0
+    magnitude_a = 0.0
+    magnitude_b = 0.0
+
+    for i in range(len(a)):
+        dot_product += a[i] * b[i]
+        magnitude_a += a[i] ** 2
+        magnitude_b += b[i] ** 2
+
+    denominator = np.sqrt(magnitude_a) * np.sqrt(magnitude_b)
 
     if denominator == 0:
-        raise ValueError("Cosine similarity is undefined for zero vectors")
+        raise ValueError("Zero vector detected")
 
-    return float(dot_product / denominator)
+    return dot_product / denominator
 
 
-a = np.array([1, 2, 3])
-b = np.array([2, 4, 6])
+def cosine_similarity_numpy(a, b):
+    denominator = np.linalg.norm(a) * np.linalg.norm(b)
 
-print(a)
-print(b)
-print(cosine_similarity(a, b))
+    if denominator == 0:
+        raise ValueError("Zero vector detected")
 
-a = np.array([1, 2, 3])
-b = np.array([3, 2, 1])
+    return float(np.dot(a, b) / denominator)
 
-print(a)
-print(b)
-print(cosine_similarity(a, b))
+
+def main():
+    np.random.seed(42)
+
+    a = np.random.rand(1_000_000)
+    b = np.random.rand(1_000_000)
+
+    start = time.perf_counter()
+    loop_result = cosine_similarity_loop(a, b)
+    loop_time = time.perf_counter() - start
+
+    start = time.perf_counter()
+    numpy_result = cosine_similarity_numpy(a, b)
+    numpy_time = time.perf_counter() - start
+
+    print("Loop result:", loop_result)
+    print("NumPy result:", numpy_result)
+
+    print("Results match:",
+          np.isclose(loop_result, numpy_result))
+
+    print("Loop time:", loop_time)
+    print("NumPy time:", numpy_time)
+
+    print("Speedup:", loop_time / numpy_time)
+
+
+if __name__ == "__main__":
+    main()
