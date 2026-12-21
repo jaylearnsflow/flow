@@ -1,6 +1,6 @@
 # AI Engineer in 90 Days 🚀
 
-My journey to becoming an AI Engineer through consistent learning, coding, and building projects.
+My journey to becoming an AI Engineer — from Python and mathematics foundations to machine learning, deep learning, LLMs, RAG, AI agents, and production deployment.
 
 ## 🎯 Goal
 
@@ -11,39 +11,63 @@ My journey to becoming an AI Engineer through consistent learning, coding, and b
 
 ## 📅 Daily Progress
 
-| **Day** | **Topics** | **Learning** | **Tasks** |
+| Day | Topics | Learning | Tasks |
 |---|---|---|---|
-| Day 1 | Python for AI Engineers | Completed | Completed |
-| Day 2 | NumPy & Vectorization | Completed | Completed |
+| Day 1 | Python for AI Engineers, Git, GitHub | ✅ Done | ✅ Done |
+| Day 2 | NumPy and Vectorization | ✅ Done | ✅ Done |
+| Day 3 | Pandas and Data Wrangling | ✅ Done | ✅ Done |
+| Day 4 | Linear Algebra for Machine Learning | ✅ Done | ✅ Done |
+| Day 5 | Upcoming | ⏳ Pending | ⏳ Pending |
 
-## 📚 Learning Log
-
-### Day 1 — Python for AI Engineers
+### Day 1 — Python Foundations
 - Python environments using `uv`
 - Type hints and dataclasses
-- API requests and error handling
+- API calls and error handling
 - Git and GitHub workflow
+- Solved 11 Easy LeetCode problems using Python
+- Built and pushed a typed Python API script
 
-**Completed:** Public GitHub repository and typed API script.
+### Day 2 — NumPy and Vectorization
+- NumPy arrays, shapes, and broadcasting
+- Vectorization and matrix multiplication
+- Cosine similarity and softmax
+- Nearest-neighbor computation
+- Completed NumPy 100 exercises 1–30
+- Implemented and benchmarked NumPy operations
 
-### Day 2 — NumPy & Vectorization
-- NumPy arrays and shapes
-- Broadcasting
-- Vectorization vs Python loops
-- Matrix multiplication
-- Cosine similarity
-- Softmax
-- Top-5 nearest neighbors using 10,000 random vectors
+### Day 3 — Pandas and Data Wrangling
+- DataFrames and data inspection
+- Filtering, grouping, and aggregation
+- Missing-value handling
+- Data cleaning and preprocessing
+- Feature engineering
+- Trained and evaluated a Decision Tree model
 
-**Completed:** NumPy coding implementations and GitHub push.
+### Day 4 — Linear Algebra for Machine Learning
+- Vectors and dot products
+- Vector norms
+- Matrices as linear transformations
+- Eigenvalues and eigenvectors
+- Singular Value Decomposition (SVD)
+- Embeddings as points in vector space
+- Implemented PCA using NumPy SVD
+- Projected a dataset into 2D
+- Explained why dot products measure similarity
 
 ## 🛠️ Projects
 
-Projects and experiments will be added here as I progress.
+Projects and coding exercises are organized by day in their respective folders.
 
-## 📈 Commitment
+## 💪 Commitment
 
-- 3–4 hours of focused learning daily.
-- Code every day.
+- Spend 3–4 hours learning every day.
+- Write code every day.
 - Push progress to GitHub regularly.
 - Build, document, and review everything.
+- Focus on understanding concepts, not just completing tasks.
+
+## 📈 Overall Progress
+
+**4 / 90 days completed**
+
+One step closer to becoming an AI Engineer! 🚀
