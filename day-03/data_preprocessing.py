@@ -1,11 +1,3 @@
-"""
-Day 3 - Basic Data Preprocessing
-Prepare a small dataset for a future machine-learning workflow.
-Run: uv run python day-03/data_preprocessing.py
-
-This is introductory preprocessing with Pandas, not a complete ML pipeline.
-"""
-
 import pandas as pd
 
 df = pd.DataFrame(

@@ -1,9 +1,3 @@
-"""
-Day 3 - Grouping and Aggregation
-Learn to calculate statistics for each category.
-Run: uv run python day-03/groupby_aggregation.py
-"""
-
 import pandas as pd
 
 df = pd.DataFrame(

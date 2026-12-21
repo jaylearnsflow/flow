@@ -1,8 +1,3 @@
-"""
-Day 3 - Selecting, Filtering, and Sorting Data
-Run: uv run python day-03/data_filtering.py
-"""
-
 import pandas as pd
 
 # Create a DataFrame so this example does not depend on an external file.

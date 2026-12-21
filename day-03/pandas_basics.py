@@ -1,9 +1,3 @@
-"""
-Day 3 - Pandas Basics
-Learn Series (one-dimensional) and DataFrames (two-dimensional).
-Run: uv run python day-03/pandas_basics.py
-"""
-
 import pandas as pd
 
 # A Series is like one labeled column of data.

@@ -1,9 +1,3 @@
-"""
-Day 3 - Loading and Inspecting Data
-Learn how to read a CSV file and understand its contents.
-Run: uv run python day-03/data_inspection.py
-"""
-
 from pathlib import Path
 import pandas as pd
 

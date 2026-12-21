@@ -1,8 +1,3 @@
-"""
-Day 3 - Detecting and Handling Missing Values
-Run: uv run python day-03/missing_values.py
-"""
-
 import pandas as pd
 
 # None values represent missing data in this example.
