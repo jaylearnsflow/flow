@@ -1,55 +1,50 @@
-# Day 5 — Hand derivations
+# Day 5 — Hand Derivations
 
-## 1. Sigmoid derivative
+## 1. Sigmoid Derivative
 
-Start with:
+Start with the sigmoid function:
 
-\[
-\sigma(z) = \frac{1}{1+e^{-z}} = (1+e^{-z})^{-1}
-\]
+σ(z) = 1 / (1 + e⁻ᶻ) = (1 + e⁻ᶻ)⁻¹
 
-Apply the chain rule:
+**Apply the chain rule:**
 
-\[
-\sigma'(z)=-(1+e^{-z})^{-2}(-e^{-z})
-=\frac{e^{-z}}{(1+e^{-z})^2}
-\]
+σ'(z) = -(1 + e⁻ᶻ)⁻²(-e⁻ᶻ)
 
-Since \(\sigma(z)=1/(1+e^{-z})\), and
-\(1-\sigma(z)=e^{-z}/(1+e^{-z})\):
+Simplifying:
 
-\[
-\boxed{\sigma'(z)=\sigma(z)(1-\sigma(z))}
-\]
+σ'(z) = e⁻ᶻ / (1 + e⁻ᶻ)²
 
-## 2. Softmax + cross-entropy derivative
+Since:
 
-Softmax:
+σ(z) = 1 / (1 + e⁻ᶻ)
 
-\[
-p_i=\frac{e^{z_i}}{\sum_j e^{z_j}}
-\]
+And:
 
-Cross-entropy for one-hot targets:
+1 - σ(z) = e⁻ᶻ / (1 + e⁻ᶻ)
 
-\[
-L=-\sum_i y_i\log(p_i)
-\]
+Therefore:
 
-Using the chain rule and simplifying the softmax Jacobian with
-cross-entropy gives:
+σ'(z) = σ(z)(1 - σ(z))
 
-\[
-\boxed{\frac{\partial L}{\partial z_i}=p_i-y_i}
-\]
+## 2. Softmax + Cross-Entropy Derivative
 
-Here \(p_i\) is the predicted probability and \(y_i\) is the one-hot
-target value.
+**Softmax function:**
 
-## 3. Learning-rate experiment
+pᵢ = eᶻⁱ / ∑ⱼ eᶻʲ
 
-- `0.001`: small updates; loss usually decreases slowly.
-- `0.1`: for this centered dataset, updates converge quickly.
-- `1.0`: updates are too large for this setup; loss diverges.
+**Cross-entropy for one-hot targets:**
 
-The exact behavior depends on the data scale and loss surface.
+L = -∑ᵢ yᵢ log(pᵢ)
+
+
+Using the chain rule and simplifying the softmax Jacobian with cross-entropy:
+
+∂L / ∂zᵢ = pᵢ - yᵢ
+
+
+Where:
+- pᵢ = predicted probability.
+- yᵢ = actual one-hot target.
+- zᵢ = input score to softmax.
+
+**Key takeaway:** The combined softmax and cross-entropy derivative simplifies to predicted probability minus actual target.
