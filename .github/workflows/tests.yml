@@ -1,12 +1,15 @@
 
-name: Data Pipeline Tests
+name: Day 7 Data Pipeline Tests
 
 on:
   push:
+    branches: [main]
     paths:
       - "day-07/**"
       - ".github/workflows/tests.yml"
+
   pull_request:
+    branches: [main]
     paths:
       - "day-07/**"
       - ".github/workflows/tests.yml"
@@ -19,12 +22,16 @@ jobs:
       run:
         working-directory: day-07
 
+    env:
+      DATASET_URL: https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv
+      OUTPUT_DIR: output
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v5
 
       - name: Set up Python
         run: uv python install 3.15
